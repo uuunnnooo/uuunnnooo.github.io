@@ -62,3 +62,5 @@ form.contact button{margin-top:24px;background:var(--accent);color:#fff;border:0
   table.plan th,table.plan td{padding:9px}
   .profile dl{grid-template-columns:88px 1fr}
 }
+dl.faq dt{font-weight:700;margin-top:18px}
+dl.faq dd{margin:4px 0 0;color:var(--sub)}
