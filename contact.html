@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ｜宇野（uno-biz.com）</title>
+<meta name="description" content="熊本の小規模事業者向けWeb集客支援・Web広告運用のお問い合わせフォームです。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">宇野<small>UNO-BIZ.COM</small></a>
+    <nav class="site">
+      <a href="index.html#services">できること</a>
+      <a href="index.html#price">料金</a>
+      <a href="contact.html" class="cta">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <section style="border-top:0">
+    <h1>お問い合わせ</h1>
+    <p class="sub">下記フォームに入力して送信ボタンを押すと、お使いのメールアプリが開き、入力内容が本文に入った状態になります。そのまま送信してください。メールでの直接のご連絡も受け付けています：<a href="mailto:uno.biz.work@gmail.com">uno.biz.work@gmail.com</a></p>
+
+    <form class="contact" id="contactForm">
+      <label for="name">お名前<span class="req">必須</span></label>
+      <input id="name" name="name" type="text" required autocomplete="name">
+
+      <label for="company">会社名・屋号</label>
+      <input id="company" name="company" type="text" autocomplete="organization">
+
+      <label for="email">メールアドレス<span class="req">必須</span></label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+
+      <label for="tel">電話番号</label>
+      <input id="tel" name="tel" type="tel" autocomplete="tel">
+
+      <label for="message">相談内容<span class="req">必須</span></label>
+      <textarea id="message" name="message" rows="7" required placeholder="例：ホームページがなく、Googleマップの情報も古いままです。まず何から整えればよいか相談したいです。"></textarea>
+
+      <button type="submit">メールアプリで送信する</button>
+      <p class="note">送信いただいた情報は、お問い合わせへの回答とご相談対応のためにのみ使用します。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+    </form>
+  </section>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <p>宇野（uno-biz.com）｜熊本市｜<a href="mailto:uno.biz.work@gmail.com">uno.biz.work@gmail.com</a></p>
+    <p>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="terms.html">利用規約</a>
+      <a href="index.html">トップへ戻る</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var subject = 'お問い合わせ（uno-biz.com）' + (v('company') ? '：' + v('company') : '');
+  var body = [
+    'お名前：' + v('name'),
+    '会社名・屋号：' + v('company'),
+    'メールアドレス：' + v('email'),
+    '電話番号：' + v('tel'),
+    '',
+    '相談内容：',
+    v('message')
+  ].join('\n');
+  location.href = 'mailto:uno.biz.work@gmail.com'
+    + '?subject=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
