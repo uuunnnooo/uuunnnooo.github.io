@@ -48,21 +48,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h1>お問い合わせ</h1>
     <p class="sub">下記フォームに入力して送信してください。内容を確認のうえ、メールでご返信します。</p>
 
-    <form class="contact" id="contactForm">
+    <form class="contact" id="contactForm" action="https://formsubmit.co/uno.biz.work@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="お問い合わせ（uno-biz.com）">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://uno-biz.com/contact.html?sent=1">
       <label for="name">お名前<span class="req">必須</span></label>
-      <input id="name" name="name" type="text" required autocomplete="name">
+      <input id="name" name="お名前" type="text" required autocomplete="name">
 
       <label for="company">会社名・屋号</label>
-      <input id="company" name="company" type="text" autocomplete="organization">
+      <input id="company" name="会社名・屋号" type="text" autocomplete="organization">
 
       <label for="email">メールアドレス<span class="req">必須</span></label>
-      <input id="email" name="email" type="email" required autocomplete="email">
+      <input id="email" name="メールアドレス" type="email" required autocomplete="email">
 
       <label for="tel">電話番号</label>
-      <input id="tel" name="tel" type="tel" autocomplete="tel">
+      <input id="tel" name="電話番号" type="tel" autocomplete="tel">
 
       <label for="message">相談内容<span class="req">必須</span></label>
-      <textarea id="message" name="message" rows="7" required placeholder="例：ホームページがなく、Googleマップの情報も古いままです。まず何から整えればよいか相談したいです。"></textarea>
+      <textarea id="message" name="相談内容" rows="7" required placeholder="例：ホームページがなく、Googleマップの情報も古いままです。まず何から整えればよいか相談したいです。"></textarea>
 
       <button type="submit" id="submitBtn">送信する</button>
       <p class="note" id="formStatus" role="status"></p>
@@ -83,38 +86,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
-document.getElementById('contactForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var form = e.target;
-  var btn = document.getElementById('submitBtn');
-  var status = document.getElementById('formStatus');
-  var v = function (id) { return document.getElementById(id).value.trim(); };
-  btn.disabled = true;
-  status.textContent = '送信中です…';
-  fetch('https://formsubmit.co/ajax/uno.biz.work@gmail.com', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({
-      _subject: 'お問い合わせ（uno-biz.com）' + (v('company') ? '：' + v('company') : ''),
-      _template: 'table',
-      'お名前': v('name'),
-      '会社名・屋号': v('company'),
-      'メールアドレス': v('email'),
-      '電話番号': v('tel'),
-      '相談内容': v('message')
-    })
-  }).then(function (r) { return r.json(); }).then(function (data) {
-    if (data.success === 'true' || data.success === true) {
-      form.reset();
-      status.textContent = '送信しました。ありがとうございます。内容を確認のうえ、メールでご返信します。';
-      if (window.gtag) gtag('event', 'contact_submit');
-    } else {
-      status.textContent = '送信できませんでした。時間をおいて、もう一度お試しください。';
-    }
-  }).catch(function () {
-    status.textContent = '送信できませんでした。時間をおいて、もう一度お試しください。';
-  }).finally(function () { btn.disabled = false; });
-});
+if (new URLSearchParams(location.search).get('sent') === '1') {
+  document.getElementById('formStatus').textContent = '送信しました。ありがとうございます。内容を確認のうえ、メールでご返信します。';
+  if (window.gtag) gtag('event', 'contact_submit');
+}
 </script>
 </body>
 </html>
