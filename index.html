@@ -13,6 +13,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>uno-biz.com｜熊本の小規模事業者向け Web集客支援・Web広告運用</title>
 <meta name="description" content="熊本を中心に対応。Googleマップ・ホームページ・SNSを整える小規模事業者向けマーケティング支援（月3,000円から）と、Meta／Google／LINE YahooのWeb広告運用を行っています。">
 <link rel="stylesheet" href="style.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0GLB99THY3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0GLB99THY3');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href*="contact.html"], a[href^="mailto:"]');
+    if (a) gtag('event', 'contact_click', {link_url: a.href});
+  });
+</script>
+<!-- End Google Analytics 4 -->
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
