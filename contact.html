@@ -48,10 +48,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h1>お問い合わせ</h1>
     <p class="sub">下記フォームに入力して送信してください。内容を確認のうえ、メールでご返信します。</p>
 
-    <form class="contact" id="contactForm" action="https://formsubmit.co/uno.biz.work@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="お問い合わせ（uno-biz.com）">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://uno-biz.com/contact.html?sent=1">
+    <form class="contact" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="54f39fe3-b5fb-4a2f-9512-f8644031d1bf">
+      <input type="hidden" name="subject" value="お問い合わせ（uno-biz.com）">
+      <input type="hidden" name="from_name" value="uno-biz.com お問い合わせフォーム">
+      <input type="hidden" name="redirect" value="https://uno-biz.com/contact.html?sent=1">
       <label for="name">お名前<span class="req">必須</span></label>
       <input id="name" name="お名前" type="text" required autocomplete="name">
 
